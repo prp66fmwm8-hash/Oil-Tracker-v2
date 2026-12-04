@@ -13,222 +13,433 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
+
   <style>
     .reset-button {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      padding: 14px 18px;
-      border: 1px solid #a83e4b;
-      border-radius: 12px;
-      background: rgba(168, 62, 75, 0.12);
-      color: #ff8994;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      transition: background 0.2s ease;
+      display:block;
+      width:100%;
+      margin-top:12px;
+      padding:14px 18px;
+      border:1px solid #a83e4b;
+      border-radius:12px;
+      background:rgba(168,62,75,.12);
+      color:#ff8994;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
     }
 
-    .reset-button:active {
-      background: rgba(168, 62, 75, 0.28);
+    .hours-progress {
+      margin-top:15px;
+      padding:14px;
+      border-radius:12px;
+      background:rgba(100,130,170,.10);
+    }
+
+    .progress-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .progress-heading strong {
+      font-size:14px;
+      color:#75b9ff;
+      white-space:nowrap;
+    }
+
+    .progress-track {
+      height:9px;
+      margin-top:12px;
+      background:rgba(130,150,180,.20);
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .progress-fill {
+      width:0%;
+      height:100%;
+      border-radius:20px;
+      background:#16a36a;
+      transition:width .25s ease, background .25s ease;
+    }
+
+    .hours-progress p {
+      margin:9px 0 0;
+      font-size:12px;
+      color:#aab8ca;
+    }
+
+    .module-tag {
+      display:inline-block;
+      margin-top:8px;
+      padding:6px 10px;
+      border-radius:20px;
+      background:rgba(60,140,220,.15);
+      color:#75b9ff;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .threshold-info {
+      padding:12px;
+      margin-top:12px;
+      border-radius:10px;
+      background:rgba(100,130,170,.10);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    .a320-history-item {
+      padding:13px;
+      margin-bottom:10px;
+      border-radius:10px;
+      background:rgba(100,130,170,.10);
+    }
+
+    .a320-history-item strong {
+      display:block;
+      margin-bottom:7px;
+    }
+
+    .a320-history-item p {
+      margin:4px 0;
+      font-size:13px;
     }
   </style>
 </head>
 
 <body>
-  <div class="app-shell">
+<div class="app-shell">
 
-    <header class="app-header">
-      <div class="brand-mark" aria-hidden="true">✈</div>
-      <div>
-        <div class="brand-title">A350 OIL TRACKER</div>
-        <div class="brand-subtitle">ENGINE OIL CONSUMPTION</div>
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">✈</div>
+    <div>
+      <div class="brand-title">A350 OIL TRACKER</div>
+      <div class="brand-subtitle">ENGINE OIL CONSUMPTION</div>
+    </div>
+    <div class="header-pill">AIRBUS</div>
+  </header>
+
+  <main>
+
+    <!-- ================= A350 ================= -->
+
+    <section id="a350-screen" class="screen active">
+
+      <div class="hero">
+        <div class="hero-aircraft">A350</div>
+        <div class="eyebrow">TRENT XWB-84 / XWB-84 EP</div>
+        <h1>Oil consumption</h1>
+        <p>Suivi de consommation par moteur</p>
       </div>
-      <div class="header-pill">AIRBUS</div>
-    </header>
 
-    <main>
-
-      <section id="a350-screen" class="screen active">
-
-        <div class="hero">
-          <div class="hero-aircraft" aria-hidden="true">A350</div>
-          <div class="eyebrow">TRENT XWB-84 / XWB-84 EP</div>
-          <h1>Oil consumption</h1>
-          <p>Suivi de consommation par moteur</p>
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">⚙</span>
+          <h2>ENGINE VERSION</h2>
         </div>
 
-        <!-- ENGINE VERSION -->
-        <section class="panel">
-          <div class="section-heading">
-            <span class="section-icon">⚙</span>
-            <h2>ENGINE VERSION</h2>
-          </div>
+        <div class="segmented">
+          <button type="button" class="segment selected" data-version="XWB-84">
+            XWB-84
+          </button>
+          <button type="button" class="segment" data-version="XWB-84 EP">
+            XWB-84 EP
+          </button>
+        </div>
+      </section>
 
-          <div class="segmented" role="group" aria-label="Engine version">
-            <button type="button" class="segment selected" data-version="XWB-84">
-              XWB-84
-            </button>
-            <button type="button" class="segment" data-version="XWB-84 EP">
-              XWB-84 EP
-            </button>
-          </div>
-        </section>
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">＋</span>
+          <h2>NEW FLIGHT</h2>
+        </div>
 
-        <!-- NEW FLIGHT -->
-        <section class="panel">
-          <div class="section-heading">
-            <span class="section-icon">＋</span>
-            <h2>NEW FLIGHT</h2>
-          </div>
-
-          <div class="field-grid">
-
-            <label class="field">
-              <span>ENG 1 UPLIFT</span>
-              <input id="uplift1" inputmode="decimal" placeholder="0.00" autocomplete="off">
-              <small>US qt</small>
-            </label>
-
-            <label class="field">
-              <span>ENG 2 UPLIFT</span>
-              <input id="uplift2" inputmode="decimal" placeholder="0.00" autocomplete="off">
-              <small>US qt</small>
-            </label>
-
-          </div>
-
-          <label class="field time-field">
-            <span>FLIGHT TIME</span>
-            <input id="flightTime" type="text" inputmode="text" placeholder="Ex. 10h30" autocomplete="off">
-            <small>Saisie au format heures et minutes (ex. 10h30)</small>
+        <div class="field-grid">
+          <label class="field">
+            <span>ENG 1 UPLIFT</span>
+            <input id="uplift1" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            <small>US qt</small>
           </label>
 
-          <button id="addFlight" class="primary-button" type="button">
-            ＋ ADD FLIGHT
-          </button>
+          <label class="field">
+            <span>ENG 2 UPLIFT</span>
+            <input id="uplift2" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            <small>US qt</small>
+          </label>
+        </div>
 
-          <!-- RESET CALCULATION -->
-          <button id="resetCalculation" class="reset-button" type="button">
-            ↻ RÉINITIALISER LE CALCUL
-          </button>
+        <label class="field time-field">
+          <span>FLIGHT TIME</span>
+          <input id="flightTime" type="text" inputmode="text" placeholder="Ex. 10h30" autocomplete="off">
+          <small>Saisie au format heures et minutes (ex. 10h30)</small>
+        </label>
 
-          <p id="formError" class="error" role="alert"></p>
-        </section>
+        <!-- A350 PROGRESSION -->
 
-        <!-- OIL CONSUMPTION -->
-        <section class="panel">
-          <div class="section-heading">
-            <span class="section-icon">▥</span>
-            <h2>OIL CONSUMPTION</h2>
+        <div class="hours-progress">
+          <div class="progress-heading">
+            <span>PROGRESSION 25 FH</span>
+            <strong id="a350ProgressText">0h / 25h</strong>
           </div>
 
-          <div id="engineResults" class="results-grid"></div>
-
-          <div class="reference-line">
-            <span>REFERENCE TYPICAL</span>
-            <strong>0.20 US qt/h</strong>
+          <div class="progress-track">
+            <div id="a350ProgressBar" class="progress-fill"></div>
           </div>
 
-          <p class="method-note">
-            Méthode : 2 derniers vols ou 25 FH, retenir la période la plus longue.
+          <p id="a350ProgressMessage">
+            En attente des heures de vol
           </p>
-        </section>
+        </div>
 
-        <!-- MAINTENANCE ACTION -->
-        <section class="panel">
-          <div class="section-heading">
-            <span class="section-icon">🔧</span>
-            <h2>MAINTENANCE ACTION</h2>
-          </div>
+        <button id="addFlight" class="primary-button" type="button">
+          ＋ ADD FLIGHT
+        </button>
 
-          <p class="muted">
-            Indications de suivi uniquement. Appliquer les procédures et références AMM en vigueur.
-          </p>
+        <button id="resetCalculation" class="reset-button" type="button">
+          ↻ RÉINITIALISER LE CALCUL
+        </button>
 
-          <div id="maintenanceResults" class="maintenance-grid"></div>
-        </section>
+        <p id="formError" class="error" role="alert"></p>
+      </section>
 
-        <!-- FLIGHT HISTORY -->
-        <section class="panel history-panel">
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">▥</span>
+          <h2>OIL CONSUMPTION</h2>
+        </div>
 
-          <div class="section-heading">
-            <span class="section-icon">◷</span>
-            <h2>FLIGHT HISTORY</h2>
-            <span id="flightCount" class="count-pill">0 flights</span>
-          </div>
+        <div id="engineResults" class="results-grid"></div>
 
-          <div id="historyList" class="history-list"></div>
+        <div class="reference-line">
+          <span>REFERENCE TYPICAL</span>
+          <strong>0.20 US qt/h</strong>
+        </div>
 
-          <button id="exportData" class="secondary-button" type="button">
-            EXPORTER L'HISTORIQUE (JSON)
+        <p class="method-note">
+          Méthode : 2 derniers vols ou 25 FH, retenir la période la plus longue.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">🔧</span>
+          <h2>MAINTENANCE ACTION</h2>
+        </div>
+
+        <p class="muted">
+          Indications de suivi uniquement. Appliquer les procédures et références AMM en vigueur.
+        </p>
+
+        <div id="maintenanceResults" class="maintenance-grid"></div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading">
+          <span class="section-icon">◷</span>
+          <h2>FLIGHT HISTORY</h2>
+          <span id="flightCount" class="count-pill">0 flights</span>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+
+        <button id="exportData" class="secondary-button" type="button">
+          EXPORTER L'HISTORIQUE (JSON)
+        </button>
+
+        <label class="secondary-button import-label">
+          IMPORTER UN HISTORIQUE
+          <input id="importData" type="file" accept="application/json,.json" hidden>
+        </label>
+      </section>
+
+    </section>
+
+    <!-- ================= A320 ================= -->
+
+    <section id="a320-screen" class="screen">
+
+      <div class="hero">
+        <div class="hero-aircraft">A320</div>
+        <div class="eyebrow">CFM56-5B ENGINE</div>
+        <h1>Oil consumption</h1>
+        <p>Suivi de consommation par moteur</p>
+        <span class="module-tag">A320 FAMILY</span>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">⚙</span>
+          <h2>ENGINE VERSION</h2>
+        </div>
+
+        <div class="segmented">
+          <button type="button" class="segment selected" disabled>
+            CFM56-5B
           </button>
+        </div>
+      </section>
 
-          <label class="secondary-button import-label">
-            IMPORTER UN HISTORIQUE
-            <input id="importData" type="file" accept="application/json,.json" hidden>
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">＋</span>
+          <h2>NEW OIL REPLENISHMENT</h2>
+        </div>
+
+        <label class="field time-field">
+          <span>FLIGHT HOURS SINCE LAST REPLENISHMENT</span>
+          <input id="a320Hours" type="text" inputmode="text" placeholder="Ex. 10h30" autocomplete="off">
+          <small>Minimum 10 Flight Hours for a valid calculation</small>
+        </label>
+
+        <!-- A320 PROGRESSION -->
+
+        <div class="hours-progress">
+          <div class="progress-heading">
+            <span>PROGRESSION 10 FH MINIMUM</span>
+            <strong id="a320ProgressText">0h / 10h</strong>
+          </div>
+
+          <div class="progress-track">
+            <div id="a320ProgressBar" class="progress-fill"></div>
+          </div>
+
+          <p id="a320ProgressMessage">
+            En attente des heures de vol
+          </p>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>ENG 1 OIL UPLIFT</span>
+            <input id="a320Uplift1" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            <small>US qt</small>
           </label>
 
-        </section>
+          <label class="field">
+            <span>ENG 2 OIL UPLIFT</span>
+            <input id="a320Uplift2" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            <small>US qt</small>
+          </label>
+        </div>
 
+        <button id="a320Add" class="primary-button" type="button">
+          ＋ CALCULATE & SAVE REPLENISHMENT
+        </button>
+
+        <button id="a320Reset" class="reset-button" type="button">
+          ↻ RÉINITIALISER LE CALCUL A320
+        </button>
+
+        <p id="a320Error" class="error" role="alert"></p>
       </section>
 
-      <!-- A320 -->
-      <section id="a320-screen" class="screen placeholder-screen">
-        <div class="placeholder-plane">✈</div>
-        <div class="eyebrow">OIL TRACKER</div>
-        <h1>A320</h1>
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">▥</span>
+          <h2>OIL CONSUMPTION</h2>
+        </div>
 
-        <div class="coming-card">
-          <span class="status-dot"></span>
-          <h2>MODULE EN PRÉPARATION</h2>
-          <p>
-            Les caractéristiques, règles de calcul et seuils A320 seront intégrés lorsque tu me transmettras la documentation correspondante.
-          </p>
+        <div id="a320Results" class="results-grid"></div>
+
+        <div class="threshold-info">
+          <strong>CFM56-5B – REFERENCE LIMITS</strong><br>
+          Normal expected: ≤ 0.60 US qt/h<br>
+          HOC troubleshooting trigger: > 0.90 US qt/h<br>
+          Maximum serviceable: 1.60 US qt/h
+        </div>
+
+        <p class="method-note">
+          Calcul : quantité d'huile consommée depuis le dernier appoint ÷ Flight Hours.
+          Minimum 10 FH.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-icon">🔧</span>
+          <h2>MAINTENANCE ACTION</h2>
+        </div>
+
+        <p class="muted">
+          Seuils et indications issus de la NT 79-004 Rev. 08.
+          Toujours appliquer les AMM et TSM en vigueur.
+        </p>
+
+        <div id="a320Maintenance" class="maintenance-grid"></div>
+
+        <div class="threshold-info">
+          En cas de HOC : TSM 79-00-00-810-818,
+          79-00-00-810-819 et 79-00-00-810-840.
+          <br>
+          Surveiller également les tendances croissantes,
+          les augmentations brutales et les écarts avec les autres moteurs.
         </div>
       </section>
 
-      <!-- A220 -->
-      <section id="a220-screen" class="screen placeholder-screen">
-        <div class="placeholder-plane">✈</div>
-        <div class="eyebrow">OIL TRACKER</div>
-        <h1>A220</h1>
-
-        <div class="coming-card">
-          <span class="status-dot"></span>
-          <h2>MODULE EN PRÉPARATION</h2>
-          <p>
-            Les caractéristiques, règles de calcul et seuils A220 seront intégrés lorsque tu me transmettras la documentation correspondante.
-          </p>
+      <section class="panel history-panel">
+        <div class="section-heading">
+          <span class="section-icon">◷</span>
+          <h2>REPLENISHMENT HISTORY</h2>
+          <span id="a320Count" class="count-pill">0 records</span>
         </div>
+
+        <div id="a320History" class="history-list"></div>
+
+        <button id="a320Export" class="secondary-button" type="button">
+          EXPORTER L'HISTORIQUE A320 (JSON)
+        </button>
+
+        <label class="secondary-button import-label">
+          IMPORTER UN HISTORIQUE A320
+          <input id="a320Import" type="file" accept="application/json,.json" hidden>
+        </label>
       </section>
 
-    </main>
+    </section>
 
-    <!-- NAVIGATION -->
-    <nav class="tab-bar" aria-label="Aircraft navigation">
+    <!-- ================= A220 ================= -->
 
-      <button class="tab active" data-tab="a350">
-        <span class="tab-icon">✈</span>
-        <span>A350</span>
-      </button>
+    <section id="a220-screen" class="screen placeholder-screen">
+      <div class="placeholder-plane">✈</div>
+      <div class="eyebrow">OIL TRACKER</div>
+      <h1>A220</h1>
 
-      <button class="tab" data-tab="a320">
-        <span class="tab-icon">✈</span>
-        <span>A320</span>
-      </button>
+      <div class="coming-card">
+        <span class="status-dot"></span>
+        <h2>MODULE EN PRÉPARATION</h2>
+        <p>
+          Les caractéristiques, règles de calcul et seuils A220 seront intégrés
+          lorsque tu me transmettras la documentation correspondante.
+        </p>
+      </div>
+    </section>
 
-      <button class="tab" data-tab="a220">
-        <span class="tab-icon">✈</span>
-        <span>A220</span>
-      </button>
+  </main>
 
-    </nav>
+  <nav class="tab-bar" aria-label="Aircraft navigation">
+    <button class="tab active" data-tab="a350">
+      <span class="tab-icon">✈</span>
+      <span>A350</span>
+    </button>
 
-  </div>
+    <button class="tab" data-tab="a320">
+      <span class="tab-icon">✈</span>
+      <span>A320</span>
+    </button>
 
-  <script src="app.js"></script>
+    <button class="tab" data-tab="a220">
+      <span class="tab-icon">✈</span>
+      <span>A220</span>
+    </button>
+  </nav>
 
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
