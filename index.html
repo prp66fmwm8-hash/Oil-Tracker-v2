@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -12,9 +13,32 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .reset-button {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 18px;
+      border: 1px solid #a83e4b;
+      border-radius: 12px;
+      background: rgba(168, 62, 75, 0.12);
+      color: #ff8994;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .reset-button:active {
+      background: rgba(168, 62, 75, 0.28);
+    }
+  </style>
 </head>
+
 <body>
   <div class="app-shell">
+
     <header class="app-header">
       <div class="brand-mark" aria-hidden="true">✈</div>
       <div>
@@ -25,7 +49,9 @@
     </header>
 
     <main>
+
       <section id="a350-screen" class="screen active">
+
         <div class="hero">
           <div class="hero-aircraft" aria-hidden="true">A350</div>
           <div class="eyebrow">TRENT XWB-84 / XWB-84 EP</div>
@@ -33,92 +59,176 @@
           <p>Suivi de consommation par moteur</p>
         </div>
 
+        <!-- ENGINE VERSION -->
         <section class="panel">
-          <div class="section-heading"><span class="section-icon">⚙</span><h2>ENGINE VERSION</h2></div>
+          <div class="section-heading">
+            <span class="section-icon">⚙</span>
+            <h2>ENGINE VERSION</h2>
+          </div>
+
           <div class="segmented" role="group" aria-label="Engine version">
-            <button type="button" class="segment selected" data-version="XWB-84">XWB-84</button>
-            <button type="button" class="segment" data-version="XWB-84 EP">XWB-84 EP</button>
+            <button type="button" class="segment selected" data-version="XWB-84">
+              XWB-84
+            </button>
+            <button type="button" class="segment" data-version="XWB-84 EP">
+              XWB-84 EP
+            </button>
           </div>
         </section>
 
+        <!-- NEW FLIGHT -->
         <section class="panel">
-          <div class="section-heading"><span class="section-icon">＋</span><h2>NEW FLIGHT</h2></div>
+          <div class="section-heading">
+            <span class="section-icon">＋</span>
+            <h2>NEW FLIGHT</h2>
+          </div>
+
           <div class="field-grid">
+
             <label class="field">
               <span>ENG 1 UPLIFT</span>
               <input id="uplift1" inputmode="decimal" placeholder="0.00" autocomplete="off">
               <small>US qt</small>
             </label>
+
             <label class="field">
               <span>ENG 2 UPLIFT</span>
               <input id="uplift2" inputmode="decimal" placeholder="0.00" autocomplete="off">
               <small>US qt</small>
             </label>
+
           </div>
+
           <label class="field time-field">
             <span>FLIGHT TIME</span>
             <input id="flightTime" type="text" inputmode="text" placeholder="Ex. 10h30" autocomplete="off">
             <small>Saisie au format heures et minutes (ex. 10h30)</small>
           </label>
-          <button id="addFlight" class="primary-button">＋ ADD FLIGHT</button>
+
+          <button id="addFlight" class="primary-button" type="button">
+            ＋ ADD FLIGHT
+          </button>
+
+          <!-- RESET CALCULATION -->
+          <button id="resetCalculation" class="reset-button" type="button">
+            ↻ RÉINITIALISER LE CALCUL
+          </button>
+
           <p id="formError" class="error" role="alert"></p>
         </section>
 
+        <!-- OIL CONSUMPTION -->
         <section class="panel">
-          <div class="section-heading"><span class="section-icon">▥</span><h2>OIL CONSUMPTION</h2></div>
+          <div class="section-heading">
+            <span class="section-icon">▥</span>
+            <h2>OIL CONSUMPTION</h2>
+          </div>
+
           <div id="engineResults" class="results-grid"></div>
-          <div class="reference-line"><span>REFERENCE TYPICAL</span><strong>0.20 US qt/h</strong></div>
-          <p class="method-note">Méthode : 2 derniers vols ou 25 FH, retenir la période la plus longue.</p>
+
+          <div class="reference-line">
+            <span>REFERENCE TYPICAL</span>
+            <strong>0.20 US qt/h</strong>
+          </div>
+
+          <p class="method-note">
+            Méthode : 2 derniers vols ou 25 FH, retenir la période la plus longue.
+          </p>
         </section>
 
+        <!-- MAINTENANCE ACTION -->
         <section class="panel">
-          <div class="section-heading"><span class="section-icon">🔧</span><h2>MAINTENANCE ACTION</h2></div>
-          <p class="muted">Indications de suivi uniquement. Appliquer les procédures et références AMM en vigueur.</p>
+          <div class="section-heading">
+            <span class="section-icon">🔧</span>
+            <h2>MAINTENANCE ACTION</h2>
+          </div>
+
+          <p class="muted">
+            Indications de suivi uniquement. Appliquer les procédures et références AMM en vigueur.
+          </p>
+
           <div id="maintenanceResults" class="maintenance-grid"></div>
         </section>
 
+        <!-- FLIGHT HISTORY -->
         <section class="panel history-panel">
+
           <div class="section-heading">
-            <span class="section-icon">◷</span><h2>FLIGHT HISTORY</h2>
+            <span class="section-icon">◷</span>
+            <h2>FLIGHT HISTORY</h2>
             <span id="flightCount" class="count-pill">0 flights</span>
           </div>
+
           <div id="historyList" class="history-list"></div>
-          <button id="exportData" class="secondary-button">EXPORTER L'HISTORIQUE (JSON)</button>
-          <label class="secondary-button import-label">IMPORTER UN HISTORIQUE
+
+          <button id="exportData" class="secondary-button" type="button">
+            EXPORTER L'HISTORIQUE (JSON)
+          </button>
+
+          <label class="secondary-button import-label">
+            IMPORTER UN HISTORIQUE
             <input id="importData" type="file" accept="application/json,.json" hidden>
           </label>
+
         </section>
+
       </section>
 
+      <!-- A320 -->
       <section id="a320-screen" class="screen placeholder-screen">
         <div class="placeholder-plane">✈</div>
         <div class="eyebrow">OIL TRACKER</div>
         <h1>A320</h1>
+
         <div class="coming-card">
           <span class="status-dot"></span>
           <h2>MODULE EN PRÉPARATION</h2>
-          <p>Les caractéristiques, règles de calcul et seuils A320 seront intégrés lorsque tu me transmettras la documentation correspondante.</p>
+          <p>
+            Les caractéristiques, règles de calcul et seuils A320 seront intégrés lorsque tu me transmettras la documentation correspondante.
+          </p>
         </div>
       </section>
 
+      <!-- A220 -->
       <section id="a220-screen" class="screen placeholder-screen">
         <div class="placeholder-plane">✈</div>
         <div class="eyebrow">OIL TRACKER</div>
         <h1>A220</h1>
+
         <div class="coming-card">
           <span class="status-dot"></span>
           <h2>MODULE EN PRÉPARATION</h2>
-          <p>Les caractéristiques, règles de calcul et seuils A220 seront intégrés lorsque tu me transmettras la documentation correspondante.</p>
+          <p>
+            Les caractéristiques, règles de calcul et seuils A220 seront intégrés lorsque tu me transmettras la documentation correspondante.
+          </p>
         </div>
       </section>
+
     </main>
 
+    <!-- NAVIGATION -->
     <nav class="tab-bar" aria-label="Aircraft navigation">
-      <button class="tab active" data-tab="a350"><span class="tab-icon">✈</span><span>A350</span></button>
-      <button class="tab" data-tab="a320"><span class="tab-icon">✈</span><span>A320</span></button>
-      <button class="tab" data-tab="a220"><span class="tab-icon">✈</span><span>A220</span></button>
+
+      <button class="tab active" data-tab="a350">
+        <span class="tab-icon">✈</span>
+        <span>A350</span>
+      </button>
+
+      <button class="tab" data-tab="a320">
+        <span class="tab-icon">✈</span>
+        <span>A320</span>
+      </button>
+
+      <button class="tab" data-tab="a220">
+        <span class="tab-icon">✈</span>
+        <span>A220</span>
+      </button>
+
     </nav>
+
   </div>
+
   <script src="app.js"></script>
+
 </body>
 </html>
