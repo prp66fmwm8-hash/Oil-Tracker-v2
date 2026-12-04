@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "A350 Oil Tracker",
+  "short_name": "A350 Tracker",
+  "description": "Suivi de consommation d'huile moteur A350, A320 et A220.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061226",
+  "theme_color": "#07152b",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
